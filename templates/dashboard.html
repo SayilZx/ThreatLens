@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% block title %}ThreatLens Console | Live Threat Intelligence{% endblock %}
+
+{% block content %}
+<section class="ops-header">
+  <div>
+    <p class="eyebrow"><span class="status-dot"></span> Live intelligence console</p>
+    <h1>Threat Operations Dashboard</h1>
+    <p class="hero-copy">Prioritize emerging CVEs, exploit likelihood, KEV exposure, and reputation signals from one analyst-grade workspace.</p>
+  </div>
+  <div class="header-actions">
+    <a class="btn ghost" href="{{ url_for('reputation_page') }}"><i data-lucide="scan-search"></i>Indicator Check</a>
+    <button id="refreshBtn" class="icon-btn" title="Refresh CVE feed" aria-label="Refresh CVE feed">
+      <i data-lucide="refresh-cw"></i>
+    </button>
+  </div>
+</section>
+
+<section class="kpi-row" aria-label="Threat summary">
+  <article class="kpi-card glass-card primary-kpi">
+    <span>Total CVEs</span>
+    <strong id="totalCves">--</strong>
+    <small>NVD monitored window</small>
+  </article>
+  <article class="kpi-card glass-card primary-kpi">
+    <span>Active Alerts</span>
+    <strong id="alertCount">--</strong>
+    <small>High priority queue</small>
+  </article>
+  <article class="kpi-card glass-card">
+    <span>Critical</span>
+    <strong id="criticalCount">0</strong>
+    <small>Immediate triage</small>
+  </article>
+  <article class="kpi-card glass-card">
+    <span>High</span>
+    <strong id="highCount">0</strong>
+    <small>Patch priority</small>
+  </article>
+  <article class="kpi-card glass-card">
+    <span>Medium</span>
+    <strong id="mediumCount">0</strong>
+    <small>Monitor exposure</small>
+  </article>
+  <article class="kpi-card glass-card">
+    <span>Low</span>
+    <strong id="lowCount">0</strong>
+    <small>Baseline risk</small>
+  </article>
+  <article class="kpi-card glass-card risk-kpi">
+    <span>Urgent Risk</span>
+    <strong id="urgentRiskCount">0</strong>
+    <small>Exploit-led priority</small>
+  </article>
+  <article class="kpi-card glass-card risk-kpi">
+    <span>Known Exploited</span>
+    <strong id="kevCount">--</strong>
+    <small>CISA KEV signal</small>
+  </article>
+</section>
+
+<section class="operations-grid">
+  <article class="panel glass-card priority-panel">
+    <div class="panel-header">
+      <div>
+        <h2>Exploit Priority Queue</h2>
+        <p>Ranked by KEV presence, EPSS probability, CVSS, and severity.</p>
+      </div>
+      <i data-lucide="list-checks"></i>
+    </div>
+    <div id="priorityQueue" class="priority-list"></div>
+  </article>
+  <article class="panel glass-card alerts-panel">
+    <div class="panel-header">
+      <div>
+        <h2>Recent Alerts</h2>
+        <p>Critical, high, urgent, and elevated findings.</p>
+      </div>
+      <i data-lucide="siren"></i>
+    </div>
+    <div id="alertsList" class="alerts-list"></div>
+  </article>
+</section>
+
+<section class="dashboard-grid">
+  <article class="panel glass-card">
+    <div class="panel-header">
+      <div>
+        <h2>Severity Distribution</h2>
+        <p>CVSS severity mix from the latest NVD window.</p>
+      </div>
+      <i data-lucide="pie-chart"></i>
+    </div>
+    <div class="chart-wrap"><canvas id="severityChart"></canvas></div>
+  </article>
+  <article class="panel glass-card wide">
+    <div class="panel-header">
+      <div>
+        <h2>30-Day CVE Velocity</h2>
+        <p>Publication volume across the last 30 days.</p>
+      </div>
+      <i data-lucide="line-chart"></i>
+    </div>
+    <div class="chart-wrap"><canvas id="timelineChart"></canvas></div>
+  </article>
+  <article class="panel glass-card">
+    <div class="panel-header">
+      <div>
+        <h2>Top Affected Vendors</h2>
+        <p>Most frequently observed vendors in the current feed.</p>
+      </div>
+      <i data-lucide="bar-chart-3"></i>
+    </div>
+    <div class="chart-wrap"><canvas id="vendorChart"></canvas></div>
+  </article>
+</section>
+
+<section id="cves" class="panel glass-card cve-panel">
+  <div class="panel-header">
+    <div>
+      <h2>Live CVE Feed</h2>
+      <p>Filter emerging vulnerabilities by keyword, severity, exploitation risk, and publication date.</p>
+    </div>
+  </div>
+  <div class="filters">
+    <input id="searchInput" placeholder="Search CVE ID, description, vendor, product">
+    <select id="severityFilter" aria-label="Severity filter">
+      <option value="ALL">All severities</option>
+      <option value="CRITICAL">Critical</option>
+      <option value="HIGH">High</option>
+      <option value="MEDIUM">Medium</option>
+      <option value="LOW">Low</option>
+    </select>
+    <select id="riskFilter" aria-label="Risk filter">
+      <option value="ALL">All risk tiers</option>
+      <option value="URGENT">Urgent</option>
+      <option value="ELEVATED">Elevated</option>
+      <option value="WATCH">Watch</option>
+      <option value="LOW">Low risk</option>
+    </select>
+    <select id="kevFilter" aria-label="Known exploited filter">
+      <option value="ALL">All KEV states</option>
+      <option value="YES">Known exploited</option>
+      <option value="NO">Not in KEV</option>
+    </select>
+    <input id="startDate" type="date" aria-label="Start date">
+    <input id="endDate" type="date" aria-label="End date">
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>CVE ID</th>
+          <th>Description</th>
+          <th>Risk</th>
+          <th>Severity</th>
+          <th>CVSS</th>
+          <th>EPSS</th>
+          <th>KEV</th>
+          <th>Affected Products</th>
+          <th>Published</th>
+        </tr>
+      </thead>
+      <tbody id="cveTableBody">
+        <tr><td colspan="9" class="loading-cell">Loading live intelligence feed...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+{% endblock %}
+

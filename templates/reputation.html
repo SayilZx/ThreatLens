@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}ThreatLens Reputation Checker{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <p class="eyebrow"><span class="status-dot"></span> Indicator reputation</p>
+  <h1>Check IPs, domains, and URLs before they become incidents.</h1>
+  <p>Submit an indicator to query configured reputation providers server-side. Full URLs are normalized for VirusTotal URL analysis, while IPs receive AbuseIPDB enrichment.</p>
+</section>
+
+<section id="reputation" class="split-section standalone-tool">
+  <article class="panel glass-card">
+    <div class="panel-header">
+      <div>
+        <h2>Reputation Analysis</h2>
+        <p>VirusTotal handles IP, domain, and URL reputation. AbuseIPDB enriches IP addresses.</p>
+      </div>
+      <i data-lucide="scan-search"></i>
+    </div>
+    <form id="reputationForm" class="reputation-form">
+      <label for="indicatorInput">Indicator</label>
+      <div class="input-row">
+        <input id="indicatorInput" name="indicator" placeholder="8.8.8.8, example.com, or https://example.com/login" autocomplete="off">
+        <button class="btn primary" type="submit"><i data-lucide="radar"></i>Analyze</button>
+      </div>
+    </form>
+    <div id="reputationResult" class="reputation-result empty">
+      <i data-lucide="shield"></i>
+      <span>Submit an indicator to generate a verdict.</span>
+    </div>
+  </article>
+  <article class="panel glass-card intel-notes">
+    <h2>What This Is For</h2>
+    <p>This is a reputation lookup, not a vulnerability scan. Use it to triage suspicious logins, email links, DNS queries, firewall hits, and suspicious infrastructure seen in alerts.</p>
+    <div class="note-grid">
+      <span>URL normalization</span>
+      <span>Server-side keys</span>
+      <span>VT detections</span>
+      <span>IP abuse confidence</span>
+    </div>
+  </article>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+{% endblock %}
+

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}ThreatLens | Not Found{% endblock %}
+
+{% block content %}
+<section class="about-hero glass-card">
+  <p class="eyebrow"><span class="status-dot threat"></span> Lost signal</p>
+  <h1>404</h1>
+  <p>The requested intelligence view could not be found.</p>
+  <a class="btn primary" href="{{ url_for('index') }}">Return to Dashboard</a>
+</section>
+{% endblock %}
+

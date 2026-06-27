@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}About ThreatLens{% endblock %}
+
+{% block content %}
+<section class="about-hero glass-card">
+  <p class="eyebrow"><span class="status-dot"></span> Intelligence briefing</p>
+  <h1>About ThreatLens</h1>
+  <p>ThreatLens turns public vulnerability intelligence and reputation signals into an operational dashboard for security teams.</p>
+</section>
+
+<section class="about-grid">
+  <article class="panel glass-card">
+    <h2>What Threat Intelligence Means</h2>
+    <p>Threat intelligence is the process of collecting, enriching, and prioritizing security signals so teams can make faster defensive decisions. In practice, it helps answer what changed, what matters, who is exposed, and where response effort should go first.</p>
+  </article>
+  <article class="panel glass-card">
+    <h2>How ThreatLens Works</h2>
+    <p>The Flask backend fetches recent CVEs from NVD, normalizes severity and affected product data, enriches CVEs with EPSS exploitation probability, flags CISA KEV entries, and exposes clean JSON endpoints to the frontend. Reputation lookups run server-side so API keys stay out of browser code.</p>
+  </article>
+  <article class="panel glass-card">
+    <h2>Data Sources</h2>
+    <p>NVD provides vulnerability records, CVSS scoring, and KEV-linked fields. FIRST EPSS adds exploit-likelihood probability. VirusTotal contributes detection counts for IPs, domains, and URLs. AbuseIPDB adds IP abuse confidence, country, ISP, and report volume when configured.</p>
+  </article>
+  <article class="panel glass-card">
+    <h2>Operational Use</h2>
+    <p>Use the dashboard to monitor newly published vulnerabilities, identify high-risk vendors, inspect critical alerts, and triage suspicious indicators before escalation.</p>
+  </article>
+</section>
+{% endblock %}

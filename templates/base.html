@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}ThreatLens{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    {% block head %}{% endblock %}
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="ThreatLens home">
+        <span class="brand-mark" aria-hidden="true"><span class="brand-lens"></span></span>
+        <span>ThreatLens</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link {{ 'active' if active_page == 'home' else '' }}" href="{{ url_for('index') }}">Home</a>
+        <a class="nav-link {{ 'active' if active_page == 'platform' else '' }}" href="{{ url_for('platform') }}">Platform</a>
+        <a class="nav-link {{ 'active' if active_page == 'dashboard' else '' }}" href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a class="nav-link {{ 'active' if active_page == 'reputation' else '' }}" href="{{ url_for('reputation_page') }}">Reputation</a>
+        <a class="nav-link {{ 'active' if active_page == 'about' else '' }}" href="{{ url_for('about') }}">About</a>
+      </nav>
+      <div class="header-controls">
+        <button id="themeToggle" class="icon-btn" type="button" title="Toggle theme" aria-label="Toggle theme">
+          <i data-lucide="sun-moon"></i>
+        </button>
+        <a class="btn primary" href="{{ url_for('dashboard') }}"><i data-lucide="radar"></i>Open Console</a>
+      </div>
+    </header>
+    <main class="main-content">
+      {% block content %}{% endblock %}
+    </main>
+    {% block scripts %}{% endblock %}
+    <script>
+      window.addEventListener("DOMContentLoaded", () => {
+        if (window.lucide) window.lucide.createIcons();
+        const savedTheme = localStorage.getItem("threatlens-theme");
+        if (savedTheme === "light") document.documentElement.dataset.theme = "light";
+        document.getElementById("themeToggle")?.addEventListener("click", () => {
+          const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+          document.documentElement.dataset.theme = next === "light" ? "light" : "";
+          localStorage.setItem("threatlens-theme", next);
+        });
+      });
+    </script>
+  </body>
+</html>

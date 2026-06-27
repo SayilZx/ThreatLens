@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}ThreatLens Platform{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <p class="eyebrow"><span class="status-dot"></span> Platform overview</p>
+  <h1>Security intelligence that moves from signal to decision.</h1>
+  <p>ThreatLens connects vulnerability intelligence, exploit likelihood, known exploitation, and indicator reputation into a workflow analysts can actually use.</p>
+</section>
+
+<section class="platform-layout">
+  <article class="platform-panel glass-card">
+    <span>01</span>
+    <h2>Collect</h2>
+    <p>Pull recent vulnerabilities from NVD, normalize CVSS metadata, affected products, vendors, and publication history.</p>
+  </article>
+  <article class="platform-panel glass-card">
+    <span>02</span>
+    <h2>Enrich</h2>
+    <p>Layer EPSS exploitation probability and CISA KEV awareness on top of raw CVE records.</p>
+  </article>
+  <article class="platform-panel glass-card">
+    <span>03</span>
+    <h2>Prioritize</h2>
+    <p>Score risk from exploitation signals, severity, CVSS, and known exploited status so teams can act first on what matters.</p>
+  </article>
+  <article class="platform-panel glass-card">
+    <span>04</span>
+    <h2>Investigate</h2>
+    <p>Check IPs, domains, and URLs against reputation providers without exposing API keys to the browser.</p>
+  </article>
+</section>
+
+<section class="split-marketing">
+  <div>
+    <p class="eyebrow">Designed for security operations</p>
+    <h2>A clean front door with a working console behind it.</h2>
+    <p>The public site gives ThreatLens a serious product presence, while the dashboard gives analysts the dense operational view they need for real triage work.</p>
+  </div>
+  <div class="proof-stack">
+    <div><strong>NVD</strong><span>CVE source of truth</span></div>
+    <div><strong>FIRST</strong><span>EPSS probability</span></div>
+    <div><strong>VT</strong><span>Reputation intelligence</span></div>
+  </div>
+</section>
+{% endblock %}
+
